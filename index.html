@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vinyl Vault</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>🎵 Vinyl Vault</h1>
+      <p>Organizza, filtra e monitora la tua collezione di vinili in un unico posto.</p>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>Aggiungi un vinile</h2>
+        <form id="vinyl-form" class="vinyl-form">
+          <label>
+            Titolo album
+            <input type="text" id="title" required placeholder="Es. Kind of Blue" />
+          </label>
+          <label>
+            Artista
+            <input type="text" id="artist" required placeholder="Es. Miles Davis" />
+          </label>
+          <label>
+            Anno
+            <input type="number" id="year" min="1900" max="2099" required placeholder="Es. 1959" />
+          </label>
+          <label>
+            Genere
+            <input type="text" id="genre" required placeholder="Es. Jazz" />
+          </label>
+          <label>
+            Condizione
+            <select id="condition" required>
+              <option value="Mint">Mint</option>
+              <option value="Near Mint">Near Mint</option>
+              <option value="Very Good">Very Good</option>
+              <option value="Good">Good</option>
+            </select>
+          </label>
+          <button type="submit">Aggiungi</button>
+        </form>
+
+        <div class="value-config">
+          <h3>Valore online (iTunes)</h3>
+          <p>Usiamo iTunes Search API per stimare un valore album in tempo reale (senza token/API key).</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <h2>La tua collezione</h2>
+          <input type="search" id="search" placeholder="Cerca per titolo o artista" />
+        </div>
+
+        <div class="filters" id="filters-panel">
+          <h3>Filtri avanzati</h3>
+          <div class="filters-grid">
+            <label>
+              Genere
+              <select id="genre-filter">
+                <option value="">Tutti i generi</option>
+              </select>
+            </label>
+            <label>
+              Condizione
+              <select id="condition-filter">
+                <option value="">Tutte le condizioni</option>
+                <option value="Mint">Mint</option>
+                <option value="Near Mint">Near Mint</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Good">Good</option>
+              </select>
+            </label>
+            <label>
+              Anno da
+              <input type="number" id="year-from" min="1900" max="2099" placeholder="Es. 1970" />
+            </label>
+            <label>
+              Anno a
+              <input type="number" id="year-to" min="1900" max="2099" placeholder="Es. 1999" />
+            </label>
+            <label>
+              Ordina per
+              <select id="sort-by">
+                <option value="added-desc">Più recenti aggiunti</option>
+                <option value="year-desc">Anno (decrescente)</option>
+                <option value="year-asc">Anno (crescente)</option>
+                <option value="artist-asc">Artista (A-Z)</option>
+                <option value="title-asc">Titolo (A-Z)</option>
+                <option value="value-desc">Valore online (alto-basso)</option>
+              </select>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="valued-only" />
+              Solo vinili con valore online
+            </label>
+          </div>
+          <div class="filters-actions">
+            <button type="button" id="reset-filters">Reset filtri</button>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="refresh-values">Aggiorna valori online</button>
+          <small id="value-status"></small>
+        </div>
+
+        <div class="stats" id="stats"></div>
+        <ul id="vinyl-list" class="vinyl-list"></ul>
+      </section>
+    </main>
+
+    <template id="vinyl-item-template">
+      <li class="vinyl-item">
+        <div class="vinyl-meta">
+          <h3></h3>
+          <p class="artist"></p>
+          <p class="details"></p>
+          <p class="value"></p>
+        </div>
+        <div class="item-actions">
+          <button class="refresh-btn" type="button">Valore</button>
+          <button class="delete-btn" type="button" aria-label="Elimina vinile">Elimina</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
